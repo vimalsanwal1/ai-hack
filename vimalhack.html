@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Hackathon Assistant - API Integration</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .api-card {
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+        .api-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-left-color: #667eea;
+        }
+        .code-block {
+            background: #1a1a1a;
+            color: #00ff9d;
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+        }
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .feature-badge {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-50">
+    <header class="gradient-bg text-white shadow-lg">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center shadow-md">
+                        <i class="fas fa-robot text-purple-600 text-2xl"></i>
+                    </div>
+                    <h1 class="text-2xl font-bold">AI Hackathon Assistant</h1>
+                </div>
+                <nav class="hidden md:flex space-x-6 text-sm font-medium">
+                    <a href="#apis" class="hover:text-purple-200 transition-colors">APIs</a>
+                    <a href="#integrations" class="hover:text-purple-200 transition-colors">Integrations</a>
+                    <a href="#demo" class="hover:text-purple-200 transition-colors">Demo</a>
+                    <a href="#docs" class="hover:text-purple-200 transition-colors">Documentation</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="gradient-bg text-white py-20">
+        <div class="container mx-auto px-4 text-center">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-4xl md:text-6xl font-bold mb-6">Real AI APIs for Hackathon Success</h2>
+                <p class="text-xl md:text-2xl mb-8 opacity-90">
+                    Connect to powerful AI APIs for website generation, UI/UX design, and professional presentations
+                </p>
+                <div class="flex flex-wrap justify-center gap-4 mb-8">
+                    <span class="feature-badge">OpenAI Integration</span>
+                    <span class="feature-badge">Real-time API Calls</span>
+                    <span class="feature-badge">Code Examples</span>
+                    <span class="feature-badge">Production Ready</span>
+                </div>
+                <button onclick="scrollToAPIs()" class="bg-white text-purple-600 px-8 py-4 rounded-xl font-semibold hover:bg-gray-100 transition-all shadow-lg transform hover:scale-105">
+                    Explore Available APIs
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="apis" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-4">Available AI APIs</h2>
+            <p class="text-gray-600 text-center mb-12 max-w-2xl mx-auto">
+                Connect your hackathon project to these powerful AI services for seamless asset generation
+            </p>
+
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="api-card bg-white p-6 rounded-xl shadow-md border">
+                    <div class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-code text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Website Generation</h3>
+                    <div class="space-y-3 mb-4">
+                        <div class="flex items-center justify-between p-2 bg-gray-50 rounded">
+                            <span class="text-sm font-medium">OpenAI GPT</span>
+                            <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Free Tier</span>
+                        </div>
+                        <div class="flex items-center justify-between p-2 bg-gray-50 rounded">
+                            <span class="text-sm font-medium">GitHub Copilot</span>
+                            <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">API Available</span>
+                        </div>
+                        <div class="flex items-center justify-between p-2 bg-gray-50 rounded">
+                            <span class="text-sm font-medium">10Web AI</span>
+                            <span class="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded">Paid</span>
+                        </div>
+                    </div>
+                    <button onclick="showIntegration('website')" class="w-full bg-blue-600 text-white py-2 rounded-lg text-sm font-semibold hover:bg-blue-700 transition-colors">
+                        View Integration Guide
+                    </button>
+                </div>
+
+                <div class="api-card bg-white p-6 rounded-xl shadow-md border">
+                    <div class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-paint-brush text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">UI/UX Design</h3>
+                    <div class="space-y-3 mb-4">
+                        <div class="flex items-center justify-between p-2 bg-gray-50 rounded">
+                            <span class="text-sm font-medium">Uizard API</span>
+                            <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Free Tier</span>
+                        </div>
+                        <div class="flex items-center justify-between p-2 bg-gray-50 rounded">
+                            <span class="text-sm font-medium">DALL-E 3</span>
+                            <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">Pay per use</span>
+                        </div>
+                        <div class="flex items-center justify-between p-2 bg-gray-50 rounded">
+                            <span class="text-sm font-medium">Figma Plugins</span>
+                            <span class="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded">Various</span>
+                        </div>
+                    </div>
+                    <button onclick="showIntegration('design')" class="w-full bg-green-600 text-white py-2 rounded-lg text-sm font-semibold hover:bg-green-700 transition-colors">
+                        View Integration Guide
+                    </button>
+                </div>
+
+                <div class="api-card bg-white p-6 rounded-xl shadow-md border">
+                    <div class="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-presentation text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Presentation</h3>
+                    <div class="space-y-3 mb-4">
+                        <div class="flex items-center justify-between p-2 bg-gray-50 rounded">
+                            <span class="text-sm font-medium">Gamma API</span>
+                            <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Free Tier</span>
+                        </div>
+                        <div class="flex items-center justify-between p-2 bg-gray-50 rounded">
+                            <span class="text-sm font-medium">Tome API</span>
+                            <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">API Available</span>
+                        </div>
+                        <div class="flex items-center justify-between p-2 bg-gray-50 rounded">
+                            <span class="text-sm font-medium">Canva API</span>
+                            <span class="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded">Paid</span>
+                        </div>
+                    </div>
+                    <button onclick="showIntegration('presentation')" class="w-full bg-purple-600 text-white py-2 rounded-lg text-sm font-semibold hover:bg-purple-700 transition-colors">
+                        View Integration Guide
+                    </button>
+                </div>
+                
+                <div class="api-card bg-white p-6 rounded-xl shadow-md border">
+                    <div class="w-14 h-14 bg-yellow-100 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-database text-yellow-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Data & Utility</h3>
+                    <div class="space-y-3 mb-4">
+                        <div class="flex items-center justify-between p-2 bg-gray-50 rounded">
+                            <span class="text-sm font-medium">Spoonacular API</span>
+                            <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Free Tier</span>
+                        </div>
+                        <div class="flex items-center justify-between p-2 bg-gray-50 rounded">
+                            <span class="text-sm font-medium">Weatherstack API</span>
+                            <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">API Available</span>
+                        </div>
+                        <div class="flex items-center justify-between p-2 bg-gray-50 rounded">
+                            <span class="text-sm font-medium">Fixer.io API</span>
+                            <span class="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded">Paid</span>
+                        </div>
+                    </div>
+                    <button onclick="showIntegration('data')" class="w-full bg-yellow-600 text-white py-2 rounded-lg text-sm font-semibold hover:bg-yellow-700 transition-colors">
+                        View Integration Guide
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="integrations" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-4">API Integration Guides</h2>
+            <p class="text-gray-600 text-center mb-12 max-w-2xl mx-auto">
+                Step-by-step instructions to integrate AI APIs into your hackathon project
+            </p>
+
+            <div class="max-w-4xl mx-auto">
+                <div id="website-guide" class="tab-content active">
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h3 class="text-2xl font-semibold mb-4 flex items-center">
+                            <i class="fas fa-code text-blue-600 mr-3"></i>
+                            OpenAI Website Generation API
+                        </h3>
+                        
+                        <div class="grid md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <h4 class="font-semibold mb-3">Features</h4>
+                                <ul class="space-y-2 text-sm">
+                                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> HTML/CSS/JS generation</li>
+                                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Responsive design</li>
+                                    <li class="fas fa-check text-green-500 mr-2"></i> SEO optimization</li>
+                                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Custom styling options</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-3">Requirements</h4>
+                                <ul class="space-y-2 text-sm">
+                                    <li class="flex items-center"><i class="fas fa-key text-blue-500 mr-2"></i> OpenAI API Key</li>
+                                    <li class="flex items-center"><i class="fas fa-code-branch text-blue-500 mr-2"></i> Node.js or Python</li>
+                                    <li class="flex items-center"><i class="fas fa-server text-blue-500 mr-2"></i> Backend server</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <h4 class="font-semibold mb-3">Implementation Code</h4>
+                        <div class="code-block mb-4">
+// Node.js example using OpenAI API
+const OpenAI = require('openai');
+const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+
+async function generateWebsite(prompt) {
+    const response = await openai.chat.completions.create({
+        model: "gpt-4",
+        messages: [
+            {
+                role: "system",
+                content: "You are an expert web developer. Generate clean, responsive HTML/CSS/JS code based on the user's request."
+            },
+            {
+                role: "user",
+                content: prompt
+            }
+        ],
+        max_tokens: 2000
+    });
+    
+    return response.choices[0].message.content;
+}
+
+// Usage
+const websiteCode = await generateWebsite(
+    "Create a fitness app landing page with workout tracking"
+);
+                        </div>
+
+                        <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-4">
+                            <div class="flex">
+                                <div class="flex-shrink-0">
+                                    <i class="fas fa-lightbulb text-yellow-400"></i>
+                                </div>
+                                <div class="ml-3">
+                                    <p class="text-sm text-yellow-700">
+                                        <strong>Pro Tip:</strong> Use temperature=0.7 for creative variations or temperature=0.2 for consistent results
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="design-guide" class="tab-content">
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h3 class="text-2xl font-semibold mb-4 flex items-center">
+                            <i class="fas fa-paint-brush text-green-600 mr-3"></i>
+                            Uizard Design API
+                        </h3>
+
+                        <div class="grid md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <h4 class="font-semibold mb-3">Features</h4>
+                                <ul class="space-y-2 text-sm">
+                                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Wireframe generation</li>
+                                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> UI mockups</li>
+                                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Design system creation</li>
+                                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Export to Figma</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-3">Requirements</h4>
+                                <ul class="space-y-2 text-sm">
+                                    <li class="flex items-center"><i class="fas fa-key text-blue-500 mr-2"></i> Uizard API Key</li>
+                                    <li class="flex items-center"><i class="fas fa-code-branch text-blue-500 mr-2"></i> REST API client</li>
+                                    <li class="flex items-center"><i class="fas fa-image text-blue-500 mr-2"></i> Image processing</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <h4 class="font-semibold mb-3">Implementation Code</h4>
+                        <div class="code-block mb-4">
+// JavaScript example using Uizard API
+async function generateDesign(prompt) {
+    const response = await fetch('https://api.uizard.io/v1/design/generate', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${process.env.UIZARD_API_KEY}`
+        },
+        body: JSON.stringify({
+            prompt: prompt,
+            style: 'modern',
+            output_format: 'png',
+            resolution: '1920x1080'
+        })
+    });
+
+    if (!response.ok) {
+        throw new Error('Uizard API request failed');
+    }
+
+    const result = await response.json();
+    return result.design_url;
+}
+
+// Usage
+const designUrl = await generateDesign(
+    "Mobile app design for fitness tracking with dark theme"
+);
+                        </div>
+                    </div>
+                </div>
+
+                <div id="presentation-guide" class="tab-content">
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h3 class="text-2xl font-semibold mb-4 flex items-center">
+                            <i class="fas fa-presentation text-purple-600 mr-3"></i>
+                            Gamma Presentation API
+                        </h3>
+
+                        <div class="grid md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <h4 class="font-semibold mb-3">Features</h4>
+                                <ul class="space-y-2 text-sm">
+                                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Slide deck generation</li>
+                                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> AI-powered content</li>
+                                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Custom templates</li>
+                                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Export to PDF/PPTX</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-3">Requirements</h4>
+                                <ul class="space-y-2 text-sm">
+                                    <li class="flex items-center"><i class="fas fa-key text-blue-500 mr-2"></i> Gamma API Key</li>
+                                    <li class="flex items-center"><i class="fas fa-code-branch text-blue-500 mr-2"></i> HTTP client</li>
+                                    <li class="flex items-center"><i class="fas fa-file-alt text-blue-500 mr-2"></i> Content structure</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <h4 class="font-semibold mb-3">Implementation Code</h4>
+                        <div class="code-block mb-4">
+// Python example using Gamma API
+import requests
+import json
+
+def create_presentation(project_data):
+    headers = {
+        'Authorization': f'Bearer {GAMMA_API_KEY}',
+        'Content-Type': 'application/json'
+    }
+    
+    payload = {
+        'title': project_data['title'],
+        'description': project_data['description'],
+        'template': 'startup-pitch',
+        'content': {
+            'slides': [
+                {
+                    'type': 'title',
+                    'title': project_data['title'],
+                    'subtitle': project_data['tagline']
+                },
+                {
+                    'type': 'problem',
+                    'title': 'Problem Statement',
+                    'content': project_data['problem']
+                }
+                // More slides...
+            ]
+        }
+    }
+    
+    response = requests.post(
+        'https://api.gamma.app/presentations',
+        headers=headers,
+        json=payload
+    )
+    
+    return response.json()['url']
+
+# Usage
+presentation_url = create_presentation({
+    'title': 'AI Fitness App',
+    'tagline': 'Revolutionizing home workouts',
+    'problem': 'People struggle with consistent at-home exercise routines...'
+})
+                        </div>
+                    </div>
+                </div>
+
+                <div id="data-guide" class="tab-content">
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h3 class="text-2xl font-semibold mb-4 flex items-center">
+                            <i class="fas fa-database text-yellow-600 mr-3"></i>
+                            Spoonacular Recipe API
+                        </h3>
+
+                        <div class="grid md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <h4 class="font-semibold mb-3">Features</h4>
+                                <ul class="space-y-2 text-sm">
+                                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Recipe search by ingredients</li>
+                                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Nutrition information</li>
+                                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Recipe cost estimation</li>
+                                    <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Diet-specific filters</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-3">Requirements</h4>
+                                <ul class="space-y-2 text-sm">
+                                    <li class="flex items-center"><i class="fas fa-key text-blue-500 mr-2"></i> Spoonacular API Key</li>
+                                    <li class="flex items-center"><i class="fas fa-code-branch text-blue-500 mr-2"></i> REST API client</li>
+                                    <li class="flex items-center"><i class="fas fa-file-alt text-blue-500 mr-2"></i> JSON parsing</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <h4 class="font-semibold mb-3">Implementation Code</h4>
+                        <div class="code-block mb-4">
+// Python example using Spoonacular API
+import requests
+
+def search_recipes(query):
+    url = "https://api.spoonacular.com/recipes/complexSearch"
+    params = {
+        "apiKey": "YOUR_API_KEY",
+        "query": query,
+        "number": 5
+    }
+    response = requests.get(url, params=params)
+    return response.json()
+
+# Usage
+recipes = search_recipes("chicken and broccoli stir-fry")
+print(recipes)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="demo" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-4">Live API Demo</h2>
+            <p class="text-gray-600 text-center mb-12 max-w-2xl mx-auto">
+                Test the AI APIs with your own project description
+            </p>
+
+            <div class="max-w-4xl mx-auto bg-gray-50 rounded-xl p-6">
+                <div class="mb-6">
+                    <label class="block text-lg font-semibold mb-3">Enter your project idea:</label>
+                    <textarea 
+                        id="projectInput" 
+                        placeholder="Example: Create a project for an AI-powered fitness app that helps people with at-home workouts..." 
+                        class="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent h-32"
+                    ></textarea>
+                </div>
+
+                <div class="grid md:grid-cols-4 gap-4 mb-6">
+                    <button onclick="testAPI('website')" class="bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+                        Test Website API
+                    </button>
+                    <button onclick="testAPI('design')" class="bg-green-600 text-white py-3 rounded-lg font-semibold hover:bg-green-700 transition-colors">
+                        Test Design API
+                    </button>
+                    <button onclick="testAPI('presentation')" class="bg-purple-600 text-white py-3 rounded-lg font-semibold hover:bg-purple-700 transition-colors">
+                        Test Presentation API
+                    </button>
+                    <button onclick="testAPI('data')" class="bg-yellow-600 text-white py-3 rounded-lg font-semibold hover:bg-yellow-700 transition-colors">
+                        Test Data API
+                    </button>
+                </div>
+
+                <div id="demoResult" class="hidden bg-white p-4 rounded-lg border">
+                    <h4 class="font-semibold mb-3">API Response:</h4>
+                    <pre class="code-block" id="apiResponse"></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="docs" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-4">API Documentation</h2>
+            <p class="text-gray-600 text-center mb-12 max-w-2xl mx-auto">
+                Comprehensive guides and resources for API integration
+            </p>
+
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <h3 class="text-xl font-semibold mb-4">Getting Started</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-center">
+                            <i class="fas fa-book text-blue-600 mr-3"></i>
+                            <a href="#" class="text-blue-600 hover:underline">API Quick Start Guide</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-key text-green-600 mr-3"></i>
+                            <a href="#" class="text-blue-600 hover:underline">API Key Setup</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-code text-purple-600 mr-3"></i>
+                            <a href="#" class="text-blue-600 hover:underline">Code Examples</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <h3 class="text-xl font-semibold mb-4">API References</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-center">
+                            <i class="fab fa-openai text-blue-600 mr-3"></i>
+                            <a href="https://platform.openai.com/docs" target="_blank" class="text-blue-600 hover:underline">OpenAI Documentation</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-paint-brush text-green-600 mr-3"></i>
+                            <a href="https://uizard.io/developers" target="_blank" class="text-blue-600 hover:underline">Uizard API Docs</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-presentation text-purple-600 mr-3"></i>
+                            <a href="https://gamma.app/docs" target="_blank" class="text-blue-600 hover:underline">Gamma API Reference</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-database text-yellow-600 mr-3"></i>
+                            <a href="https://spoonacular.com/food-api/docs" target="_blank" class="text-blue-600 hover:underline">Spoonacular API Docs</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <script>
+        // Tab switching logic
+        function showIntegration(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.getElementById(tabId + '-guide').classList.add('active');
+        }
+
+        // Demo logic (simplified for example)
+        function testAPI(apiType) {
+            const input = document.getElementById('projectInput').value;
+            const responseElement = document.getElementById('apiResponse');
+            const resultContainer = document.getElementById('demoResult');
+            
+            resultContainer.classList.remove('hidden');
+            responseElement.innerText = `Generating ${apiType} content based on: "${input}"...\n(This is a simulated response)`;
+        }
+
+        // Scroll to APIs section
+        function scrollToAPIs() {
+            document.getElementById('apis').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Initial tab to show
+        document.addEventListener('DOMContentLoaded', () => {
+            showIntegration('website');
+        });
+    </script>
+</body>
+</html>
